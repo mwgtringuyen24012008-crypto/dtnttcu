@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trường Phổ thông Dân tộc Nội trú THCS & THPT Trà Cú</title>
+  <meta name="description" content="Trường Phổ thông Dân tộc Nội trú THCS & THPT Trà Cú - Giới thiệu, hoạt động, tuyển sinh, thành tích" />
+  <style>
+    /* ---------- THEME COLORS & BASE ---------- */
+    :root{
+      --khmer-gold: #D99A2B;
+      --khmer-red: #9B1B1B;
+      --bg: #FFF8F2;
+      --text: #222;
+      --muted: #6b6b6b;
+      --accent: linear-gradient(90deg, rgba(217,154,43,0.12), rgba(155,27,27,0.06));
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(217,154,43,0.03), transparent 10%),
+                  linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* ---------- NAVBAR ---------- */
+    header.site-header{
+      position:sticky;top:0;z-index:60;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.75);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-placeholder{
+      width:66px;height:66px;border-radius:8px;background:linear-gradient(135deg,var(--khmer-gold),var(--khmer-red));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(155,27,27,0.12)
+    }
+    .site-title{font-weight:700;font-size:16px}
+    .site-sub{font-size:12px;color:var(--muted)}
+
+    nav.menu{display:flex;gap:18px;align-items:center}
+    nav.menu a{font-weight:600;padding:8px 10px;border-radius:8px}
+    nav.menu a:hover{background:rgba(155,27,27,0.06);}
+
+    .lang-switch{display:flex;gap:6px}
+    .lang-switch button{
+      border:1px solid rgba(0,0,0,0.06);background:white;padding:6px 8px;border-radius:6px;font-weight:600;cursor:pointer
+    }
+    .lang-switch button.active{background:var(--khmer-red);color:white;border-color:var(--khmer-red)}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      margin-top:18px;
+      border-radius:14px;overflow:hidden;display:flex;gap:22px;align-items:center;padding:28px;
+      background:var(--accent);
+      box-shadow: 0 10px 40px rgba(155,27,27,0.06);
+    }
+    .hero-left{flex:1}
+    .hero-right{width:360px;height:220px;border-radius:12px;background:#f5f2ee;display:flex;align-items:center;justify-content:center;color:#999}
+    .hero h1{margin:0;font-size:22px;color:var(--khmer-red)}
+    .hero p.lead{margin:10px 0 0;color:#333;font-weight:600}
+    .hero .slogan{margin-top:10px;font-style:italic;color:var(--muted)}
+
+    .cta{margin-top:14px;display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--khmer-gold),var(--khmer-red));color:white;border:none;box-shadow:0 6px 18px rgba(155,27,27,0.12)}
+    .btn.ghost{background:white;border:1px solid rgba(0,0,0,0.06)}
+
+    /* ---------- PAGE LAYOUT ---------- */
+    main.section{margin-top:22px;background:white;padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.03)}
+    .section h2{margin:0 0 10px;font-size:18px;color:var(--khmer-red)}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* ---------- TIMELINE ---------- */
+    .timeline{position:relative;padding-left:20px;margin-top:12px}
+    .timeline:before{content:'';position:absolute;left:8px;top:0;height:100%;width:3px;background:linear-gradient(180deg,var(--khmer-gold),var(--khmer-red));border-radius:8px}
+    .tl-item{position:relative;padding:12px 8px 12px 26px;margin-bottom:12px}
+    .tl-item .year{position:absolute;left:-82px;top:8px;background:var(--khmer-gold);color:white;padding:6px 8px;border-radius:8px;font-weight:700}
+
+    /* ---------- ORG / CARDS ---------- */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,250,245,0.9))}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* ---------- GALLERY & PLACEHOLDERS ---------- */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+    .img-placeholder{
+      height:140px;border-radius:8px;background:linear-gradient(135deg, rgba(217,154,43,0.12), rgba(155,27,27,0.06));
+      display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.45);font-weight:700;
+      position:relative;overflow:hidden;border:1px dashed rgba(0,0,0,0.06)
+    }
+    .img-placeholder small{position:absolute;bottom:8px;left:8px;font-size:12px;color:rgba(0,0,0,0.45)}
+
+    /* ---------- NEWS / CAROUSEL ---------- */
+    .carousel{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+    .news-card{min-width:280px;padding:12px;border-radius:10px;background:#fff;border:1px solid rgba(0,0,0,0.04)}
+    .news-date{font-size:12px;color:var(--muted)}
+
+    /* ---------- TABLES ---------- */
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    table th, table td{padding:8px;border:1px solid rgba(0,0,0,0.06);text-align:left;font-size:13px}
+
+    /* ---------- FOOTER ---------- */
+    footer.site-foot{margin-top:26px;padding:20px;border-radius:8px;background:linear-gradient(90deg,rgba(217,154,43,0.06),rgba(155,27,27,0.02));display:flex;justify-content:space-between;align-items:center}
+    .contact small{display:block;color:var(--muted)}
+
+    /* ---------- ANIMATIONS (reveal on scroll) ---------- */
+    .reveal{opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+    .reveal.in{opacity:1;transform:none}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:980px){
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero-right{display:none}
+    }
+    @media (max-width:640px){
+      .grid-3{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      nav.menu{display:none}
+      .nav-actions{display:flex;gap:8px}
+      .logo-placeholder{width:52px;height:52px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <img src="logo.jpg" alt="Logo trường" style="width:68px;height:auto;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.15);">
+      <div style="margin-left:10px;">
+        <div class="site-title">Trường Phổ thông Dân tộc Nội trú THCS & THPT Trà Cú</div>
+        <div class="site-sub">Số 03, Đường 30/4, Ấp 5, Xã Trà Cú, Tỉnh Vĩnh Long</div>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Main menu">
+      <a href="#home">Trang chủ</a>
+      <a href="#gioithieu">Giới thiệu</a>
+      <a href="#moc-thoi-gian">Mốc thời gian</a>
+      <a href="#cosovatchat">Cơ sở vật chất</a>
+      <a href="#hoatdong">Hoạt động</a>
+      <a href="#tuyensinh">Tuyển sinh</a>
+      <a href="#thanh-tich">Thành tích</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section id="hero" style="
+  position:relative;
+  width:100%;
+  height:420px;
+  background-image:url('nen.jpg');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  ">
+  <!-- Lớp phủ màu Khmer -->
+  <div style="
+    position:absolute;
+    top:0;left:0;width:100%;height:100%;
+    background:linear-gradient(to bottom right, rgba(217,154,43,0.45), rgba(155,27,27,0.45));
+  "></div>
+
+  <div style="position:relative;z-index:2;max-width:800px;padding:20px;">
+    <h1 style="font-size:2.2rem;margin-bottom:10px;"><strong><em>Tri thức là chìa khóa mở cửa tương lai</em></strong></h1>
+    <p style="font-size:1.2rem;"><strong>-Nơi ươm mầm tri thức và gìn giữ bản sắc Khmer-</strong></p>
+    <button onclick="location.href='#tuyensinh'" style="margin-top:20px;padding:10px 18px;border:none;border-radius:8px;background:linear-gradient(90deg,#D99A2B,#9B1B1B);color:white;font-weight:bold;cursor:pointer;">Đăng ký tuyển sinh</button>
+  </div>
+</section>
+
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <div class="container">
+
+    <!-- GIỚI THIỆU -->
+<main class="section reveal" id="gioithieu" 
+      style="background:linear-gradient(180deg, rgba(217,154,43,0.05), rgba(155,27,27,0.03)); 
+             border-radius:14px; padding:28px; margin-top:20px; text-align:center;">
+
+  <h2 style="font-size:22px; color:#9B1B1B; margin-bottom:12px; letter-spacing:1px;">
+    GIỚI THIỆU
+  </h2>
+
+  <p style="color:#555; font-size:15px; max-width:780px; margin:0 auto;">
+    Trường Phổ thông Dân tộc Nội trú THCS & THPT Trà Cú tọa lạc tại 
+    <strong>Số 03, Đường 30/4, Ấp 5, Xã Trà Cú, Tỉnh Vĩnh Long</strong>.  
+    Đây là ngôi trường được thành lập với sứ mệnh cao cả — tạo môi trường học tập, rèn luyện và sinh hoạt nội trú 
+    dành cho con em đồng bào dân tộc thiểu số Khmer trong khu vực.
+  </p>
+
+  <div style="margin-top:16px; color:#333; font-size:15px; line-height:1.7; max-width:800px; margin-inline:auto;">
+    <p>
+      Không chỉ là nơi gieo mầm tri thức, trường còn là <strong>mái nhà chung</strong> nuôi dưỡng ước mơ, 
+      hun đúc tinh thần hiếu học, giúp học sinh tự tin vươn lên và góp phần giữ gìn, phát huy bản sắc 
+      văn hóa dân tộc Khmer.
+    </p>
+    <p>
+      Với đội ngũ giáo viên tận tâm, cơ sở vật chất ngày càng hoàn thiện và môi trường giáo dục toàn diện, 
+      trường hướng tới mục tiêu trở thành điểm sáng trong công tác đào tạo học sinh dân tộc nội trú, 
+      vừa vững tri thức, vừa giàu nhân cách.
+    </p>
+  </div>
+
+  <div style="margin-top:18px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+    <img src="truong1.jpg" style="width:250px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.08);">
+    <img src="hocsinh.jpg" style="width:250px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.08);">
+  </div>
+
+  <p style="margin-top:10px; font-size:13px; color:#777;">
+    <em>“Tri thức hôm nay – Tương lai ngày mai.”</em>
+  </p>
+</main>
+
+
+
+    <!-- MỐC THỜI GIAN -->
+    <section class="section reveal" id="moc-thoi-gian" style="margin-top:18px">
+      <h2>MỐC THỜI GIAN</h2>
+      <div class="timeline">
+        <div class="tl-item card">
+          <div class="year">1992</div>
+          <div><strong>Thành lập:</strong> Trường được thành lập năm 1992 theo Quyết định số 529/QĐ-UBT ngày 27/11/1992 của Chủ tịch UBND tỉnh Trà Vinh. Ban đầu đào tạo cấp THCS.</div>
+        </div>
+
+        <div class="tl-item card">
+          <div class="year">2009</div>
+          <div><strong>2009-2010:</strong> Trường được UBND tỉnh giao nhiệm vụ đào tạo THCS & THPT theo Quyết định số 874/QĐ-UBND ngày 14/5/2009.</div>
+        </div>
+
+        <div class="tl-item card">
+          <div class="year">2010</div>
+          <div><strong>02/2010:</strong> Đổi tên chính thức theo Quyết định số 251/QĐ-UBND ngày 09/02/2010 thành Trường Phổ thông Dân tộc nội trú THCS & THPT huyện Trà Cú.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CƠ CẤU TỔ CHỨC -->
+    <section class="section reveal" id="co-cau">
+      <h2>CƠ CẤU TỔ CHỨC NHÂN SỰ</h2>
+
+      <div class="grid-3" style="margin-top:12px">
+        <div class="card">
+          <div class="small">Ban giám hiệu</div>
+          <div style="margin-top:8px">
+            <strong>Diệp Chanh Tha</strong><div class="small">Hiệu trưởng — Ths QLGD</div>
+            <div style="height:8px"></div>
+            <strong>Nguyễn Thị Ngọc Như</strong><div class="small">Phó Hiệu trưởng — Ths Ngữ văn</div>
+            <div style="height:8px"></div>
+            <strong>Trần Anh Thi</strong><div class="small">Phó Hiệu trưởng — ĐHSP Vật Lý</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="small">Biên chế giáo viên (tóm tắt)</div>
+          <table>
+            <thead><tr><th>Môn</th><th>Số lượng</th></tr></thead>
+            <tbody>
+              <tr><td>Toán</td><td>4</td></tr>
+              <tr><td>Hóa</td><td>2</td></tr>
+              <tr><td>Sinh</td><td>4</td></tr>
+              <tr><td>Lý</td><td>2</td></tr>
+              <tr><td>Văn</td><td>4</td></tr>
+              <tr><td>Tiếng Anh</td><td>3</td></tr>
+              <tr><td>Tiếng Khmer</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="small">Nhân viên</div>
+          <div style="margin-top:8px"><strong>10 nhân viên</strong></div>
+          <div style="height:8px"></div>
+          <div class="small" style="margin-top:8px"><strong>Ghi chú:</strong></div>
+          <div class="muted">Danh sách chi tiết có thể cập nhật sau</div>
+        </div>
+      </div>
+      <div style="margin-top:8px; border:1px solid #ccc; padding:4px; border-radius:5px; text-align:center; background-color:#fafafa; width:80%; margin-left:auto; margin-right:auto;">
+    <img src="giaovien.jpg" width="100%" height="auto">
+    </section>
+
+</style>
+    <!-- CƠ SỞ VẬT CHẤT -->
+    <section class="section reveal" id="cosovatchat" style="margin-top:auto">
+      <h2>CƠ SỞ VẬT CHẤT</h2>
+      <p class="muted">Cơ sở vật chất khang trang, hiện đại, đáp ứng học tập và sinh hoạt nội trú.</p>
+
+      <div class="gallery">
+       <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="phonghoc.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+       <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="cong.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="khb.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="thpt.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="thcs.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="nhaxegv.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+       <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="nhaxengt.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="nhaxent.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="ndn.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="na.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="ktxna.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+        <div style="width:400px; height:250px; overflow:hidden; border-radius:10px;">
+  <img src="ktxnu.jpg"
+       style="width:100%; height:100%; object-fit:cover;">
+</div>
+      
+      </div>
+    </section>
+
+    <!-- HOẠT ĐỘNG & TIN TỨC -->
+    <section class="section reveal" id="hoatdong" style="margin-top:18px">
+      <h2>HOẠT ĐỘNG & TIN TỨC</h2>
+      <div class="carousel" id="newsCarousel" aria-live="polite" style="margin-top:10px">
+        <div class="news-card">
+          <div class="news-date">2025-10-01</div>
+          <h3>Khai giảng năm học 2025 - 2026</h3>
+          <p class="muted">Lễ khai giảng và các hoạt động văn nghệ, chào đón học sinh.</p>
+          <div style="height:8px"></div>
+          <img src="khaigiang.jpg" alt="Lễ khai giảng" width="100%" height="180">
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2025-09-20</div>
+          <h3>Tuyên dương thủ khoa tốt nghiệp THPT 2025</h3>
+          <p class="muted">Top 3 kỳ thi tốt nghiệp trung học phổ thông.</p>
+          <div style="height:8px"></div>
+          <img src="thukhoa1.jpg" alt="Thủ khoa 1" width="150" height="180">
+          <img src="thukhoa2.jpg" alt="Thủ khoa 2" width="150" height="180">
+        </div>
+
+        <div class="news-card">
+          <div class="news-date">2025-06-10</div>
+          <h3>Hội trại Xuân Yêu Thương 2025</h3>
+          <p class="muted">Chuỗi hoạt động thiện nguyện, vui chơi cho học sinh nội trú.</p>
+          <img src="tet.jpg" alt="Thủ khoa 1" width="100%" height="200">
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="muted"></div>
+    </section>
+
+    <!-- HOẠT ĐỘNG VĂN HÓA (CHI TIẾT) -->
+    <section class="section reveal" id="vanhoa" style="margin-top:18px">
+      <h2>HOẠT ĐỘNG VĂN HÓA</h2>
+      <p class="muted">Nhà trường thường xuyên tổ chức nhiều hoạt động văn hóa, nghệ thuật mang đậm bản sắc dân tộc Khmer, góp phần gìn giữ và lan tỏa những giá trị truyền thống tốt đẹp:</p>
+
+      <div style="margin-top:10px" class="grid-3">
+        <div class="card">
+          <strong>Lễ Sene Dolta</strong>
+          <p class="muted" style="margin-top:6px">Nhà trường tổ chức nấu ăn lễ, tạo không khí ấm áp cho học sinh.</p>
+          <div class="img-placeholder"><img src="sene.jpg" width="100%"height="auto"></div>
+        </div>
+
+        <div class="card">
+          <strong>Lễ Ok Om Bok</strong>
+          <p class="muted" style="margin-top:6px">Thi trộn cốm dẹp, biểu diễn văn nghệ mang đậm bản sắc Khmer.</p>
+          <div class="img-placeholder"><img src="okombok.jpg" width="100%"height="auto"></div>
+        </div>
+
+        <div class="card">
+          <strong>Chol Chnam Thmay</strong>
+          <p class="muted" style="margin-top:6px">Nhà trường tổ chức liên hoan, vui chơi chúc tết, tạo không khí truyền thống.</p>
+          <div class="img-placeholder"><img src="chol.jpg" width="100%"height="auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUYỂN SINH SECTION -->
+<section id="tuyensinh" class="section" style="margin-top:18px">
+  <h2>THÔNG TIN TUYỂN SINH</h2>
+  <p class="muted">Thông báo tuyển sinh năm học 2025-2026</p>
+
+  <div class="gallery">
+    <div class="img-item">
+      <img src="1.jpg">
+    </div>
+    <div class="img-item">
+      <img src="2.jpg">
+    </div>
+    <div class="img-item">
+      <img src="3.jpg">
+    </div>
+    <div class="img-item">
+      <img src="4.jpg">
+    </div>
+    <div class="img-item">
+      <img src="5.jpg">
+    </div>
+    <div class="img-item">
+      <img src="6.jpg">
+    </div>
+    <div class="img-item">
+      <img src="7.jpg">
+    </div>
+    <div class="img-item">
+      <img src="8.jpg">
+    </div>
+  </div>
+</section>
+<style>
+#tuyensinh .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:10px}
+#tuyensinh .img-item{position:relative;overflow:hidden;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.2);transition:transform .3s}
+#tuyensinh .img-item:hover{transform:scale(1.03)}
+#tuyensinh .img-item img{width:100%;aspect-ratio: 1 / 1.414; width:100%; height:auto; object-fit:cover; display:block}
+#tuyensinh .img-item small{display:block;text-align:center;padding:5px;background:#f4f4f4;font-size:14px}
+</style>
+    <!-- THÀNH TÍCH -->
+    <section class="section reveal" id="thanh-tich" style="margin-top:18px">
+      <h2>THÀNH TÍCH</h2>
+
+      <h3 style="margin-top:8px">I. Kết quả học tập và thi cử</h3>
+      <table>
+        <thead><tr><th>Nội dung</th><th>Thành tích đạt được</th></tr></thead>
+        <tbody>
+          <tr><td>Tốt nghiệp THPT</td><td>Tỉ lệ đạt 100%, luôn nằm trong Top 5 toàn tỉnh</td></tr>
+          <tr><td>Tốt nghiệp THCS</td><td>Tỉ lệ đạt 100%</td></tr>
+          <tr><td>Học sinh lớp 9 trúng tuyển lớp 10 DTNT</td><td>Trên 60% hàng năm</td></tr>
+          <tr><td>Học sinh đỗ đại học</td><td>Từ 80% trở lên, nhiều em đỗ các trường trọng điểm</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:12px;">II. Thành tích Thi cử</h3>
+<div style="margin-top:6px; font-size:15px;">
+  <table style="
+    width:100%;
+    height: 100%;
+    border-collapse:collapse;
+    text-align:left;
+    border:1px solid #cfe0f5;
+    font-family:Arial, Helvetica, sans-serif;
+  ">
+    <thead style="background-color:#e4f0fa;">
+      <tr>
+        <th style="padding:8px; border:1px solid #cfe0f5; color:#064780;">Cấp độ</th>
+        <th style="padding:8px; border:1px solid #cfe0f5; color:#064780;">Thành tích cụ thể</th>
+        <th style="padding:8px; border:1px solid #cfe0f5; color:#064780;">Năm học</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background-color:#ffffff;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Quốc gia</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">01 Giải Ba học sinh giỏi Quốc gia</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2024–2025</td>
+      </tr>
+      <tr style="background-color:#f9fbfd;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Cấp tỉnh – khối 11</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">22 giải</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2022–2023</td>
+      </tr>
+      <tr style="background-color:#ffffff;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Cấp tỉnh – khối 9</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">13 giải</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2022–2023</td>
+      </tr>
+      <tr style="background-color:#f9fbfd;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Cấp huyện – khối 9</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">15 giải</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2022–2023</td>
+      </tr>
+      <tr style="background-color:#ffffff;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Cấp huyện – khối 8</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">08 giải</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2022–2023</td>
+      </tr>
+      <tr style="background-color:#f9fbfd;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Toán trên máy tính cầm tay – cấp tỉnh</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">02 giải</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2022–2023</td>
+      </tr>
+      <tr style="background-color:#ffffff;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Olympic Hóa học (ĐH Trà Vinh)</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">02 Giải Nhì, 02 Giải Ba, 01 Giải Khuyến khích</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2022–2023</td>
+      </tr>
+      <tr style="background-color:#f9fbfd;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Olympic Tiếng Anh cấp tỉnh</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">01 Giải Nhất, 01 Giải Khuyến khích</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2023</td>
+      </tr>
+      <tr style="background-color:#ffffff;">
+        <td style="padding:8px; border:1px solid #cfe0f5;">Cuộc thi “Ý tưởng Sáng tạo xanh”</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">01 Giải Nhì, 02 Giải Khuyến khích</td>
+        <td style="padding:8px; border:1px solid #cfe0f5;">2023</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin-top:6px; font-size:13px; color:#666;">(Bao gồm cấp quốc gia, cấp tỉnh, cấp huyện...)</p>
+</div>
+
+      <div style="margin-top:8px; border:1px solid #ccc; padding:4px; border-radius:5px; text-align:center; background-color:#fafafa; width:48%; margin-left:auto; margin-right:auto;">
+  <img src="giai.jpg" width="100%" height="auto" alt="Thành tích học sinh giỏi">
+  <small style="display:block; margin-top:3px; color:#555; font-size:13px;">Thành tích học sinh giỏi</small>
+</div>
+
+<h3 style="margin-top:12px">III. Văn nghệ - Thể thao</h3>
+<div class="muted" style="margin-top:6px;">
+  Các giải đấu, liên hoan và huy chương đạt được
+  <div style="margin-top:8px; border:1px solid #ccc; padding:4px; border-radius:5px; text-align:center; background-color:#fafafa; width:48%; margin-left:auto; margin-right:auto;">
+    <img src="huychuong.jpg" width="100%" height="auto" alt="Huy chương thể thao">
+    <small style="display:block; margin-top:3px; color:#555; font-size:13px;">Huy chương thể thao</small>
+  </div>
+</div>
+
+<h3 style="margin-top:12px">IV. Văn hóa – Dân tộc – Xã hội</h3>
+<div class="muted" style="margin-top:6px;">
+  Giải Nhất tại hội thi hùng biện tiếng Khmer (Trường ĐH Trà Vinh)
+  <div style="margin-top:8px; border:1px solid #ccc; padding:4px; border-radius:5px; text-align:center; background-color:#fafafa; width:48%; margin-left:auto; margin-right:auto;">
+    <img src="hungbien.jpg" width="100%" height="auto" alt="Hùng biện tiếng Khmer">
+    <small style="display:block; margin-top:3px; color:#555; font-size:13px;">Hùng biện tiếng Khmer</small>
+  </div>
+</div>
+
+<h3 style="margin-top:12px">V. Xây dựng, phát triển nhà trường</h3>
+<ul style="margin-top:8px;">
+  <li>Trường đạt chuẩn quốc gia mức độ 1 (2018)</li>
+  <li>Đang kiểm tra tái công nhận chuẩn Quốc gia (2024)</li>
+  <li>Mục tiêu: đạt chuẩn Quốc gia mức độ 2 vào 2029</li>
+</ul>
+<div style="margin-top:8px; border:1px solid #ccc; padding:4px; border-radius:5px; text-align:center; background-color:#fafafa; width:48%; margin-left:auto; margin-right:auto;">
+    <img src="khen.jpg" width="100%" height="auto">
+      </ul>
+    </section>
+
+  </div><!-- end container -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="container site-foot reveal" role="contentinfo">
+    <div>
+      <div style="font-weight:700">Trường PT Dân tộc Nội trú THCS & THPT Trà Cú</div>
+      <small class="contact">Số 03, Đường 30/4, Ấp 5, Xã Trà Cú, Tỉnh Vĩnh Long</small>
+      <small class="contact">0343 874446 • dtnttracu@sgdtravinh.edu.vn</small>
+    </div>
+    <div style="text-align:right">
+      <div style="font-weight:700">Theo dõi</div>
+      <small class="muted">© <span id="copy-year"></span> Trường PT Dân tộc Nội trú THCS & THPT Trà Cú</small>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS: language, reveal, image placeholders, simple carousel ========== -->
+  <script>
+    // set year
+    document.getElementById('copy-year').innerText = new Date().getFullYear();
+
+    // ---------- translations (simple) ----------
+    const LOCALES = {
+      vi: {
+        siteTitle: "Trường PT Dân tộc Nội trú THCS & THPT Trà Cú",
+        address: "Số 03, Đường 30/4, Ấp 5, xã Trà Cú, Vĩnh Long",
+        nav: { home:"Trang chủ", about:"Giới thiệu", timeline:"Mốc thời gian", facilities:"Cơ sở vật chất", news:"Hoạt động", admission:"Tuyển sinh", achievements:"Thành tích" },
+        hero: { title:"Trường Phổ thông Dân tộc Nội trú THCS & THPT Trà Cú", lead:"Nơi ươm mầm tri thức và gìn giữ bản sắc Khmer." },
+        cta:{apply:"Đăng ký tuyển sinh", news:"Xem hoạt động"},
+      },
+      en: {
+        siteTitle: "Tracu Ethnic Boarding Secondary and High School",
+        address: "No.03, 30/4 St., Tram Tracu Town, Tra Vinh",
+        nav: { home:"Home", about:"About", timeline:"Timeline", facilities:"Facilities", news:"News", admission:"Admissions", achievements:"Achievements" },
+        hero: { title:"Tracu Ethnic Boarding Secondary & Upper-Secondary School", lead:"A place to nurture knowledge and preserve Khmer cultural identity." },
+        cta:{apply:"Apply now", news:"View activities"}
+      },
+      km: {
+        siteTitle: "សាលា និស្សិត ជនជាតិ ថ្កូរ ទ្រារុច (Trà Cú)",
+        address: "លេខ 03, ផ្លូវ 30/4, ឃុំ 5, ទីរួម ទ្រាគូ ស្រុក Trà Cú, ត្រាវិង",
+        nav: { home:"ទំព័រដើម", about:"ពត៌មាន", timeline:"ព្រឹត្តិការណ៍", facilities:"អាគារ", news:"ព្រឹត្តិការណ៍", admission:"ចុះឈ្មោះ", achievements:"សមិទ្ធផល" },
+        hero: { title:"សាលា ពហុវគ្គ សម្រាប់ជនជាតិក្មេរ", lead:"កន្លែងគាំទ្រ និង រក្សាទុកវប្បធម៌ខ្មែរ។" },
+        cta:{apply:"ដាក់ពាក្យ", news:"មើលព្រឹត្តិការណ៍"}
+      }
+    };
+
+    // simple set text by data-key attributes (supports nested nav keys if needed)
+    function applyLocale(lang){
+      const L = LOCALES[lang] || LOCALES.vi;
+      // top simple keys
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const key = el.getAttribute('data-key');
+        // support nested keys: e.g., nav.home
+        const parts = key.split('.');
+        let val = L;
+        parts.forEach(p=>{ if(val) val = val[p]; });
+        if(val) el.innerText = val;
+      });
+      // hero special
+      document.querySelectorAll('[data-key^="hero"]').forEach(()=>{});
+      // apply hero lead and title (explicit)
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const k = el.getAttribute('data-key');
+        if(k === 'hero.title') el.innerText = L.hero.title;
+        if(k === 'hero.lead') el.innerText = L.hero.lead;
+        if(k === 'cta.apply') el.innerText = L.cta.apply;
+        if(k === 'cta.news') el.innerText = L.cta.news;
+        if(k.indexOf('nav.')===0){
+          // map nav links (order must match menu)
+          // find all menu anchors and set text by index
+        }
+      });
+
+      // update nav anchors explicitly (appearance order)
+      const navAnchors = document.querySelectorAll('nav.menu a');
+      const navKeys = ['home','about','timeline','facilities','news','admission','achievements'];
+      navAnchors.forEach((a,i)=>{ const k = navKeys[i]; if(L.nav && L.nav[k]) a.innerText = L.nav[k]; });
+
+      // update site title/address
+      const st = document.querySelector('[data-key="siteTitle"]'); if(st) st.innerText = L.siteTitle;
+      const ad = document.querySelector('[data-key="address"]'); if(ad) ad.innerText = L.address;
+    }
+
+    // locale buttons
+    document.querySelectorAll('.lang-switch button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const lang = btn.getAttribute('data-lang') || btn.innerText.toLowerCase();
+        localStorage.setItem('tracu_lang', lang);
+        applyLocale(lang);
+      });
+    });
+    // restore lang on load
+    const stored = localStorage.getItem('tracu_lang') || 'vi';
+    const initialBtn = document.querySelector('.lang-switch button[data-lang="'+stored+'"]');
+    if(initialBtn) { initialBtn.classList.add('active'); }
+    applyLocale(stored);
+
+    // ---------- Reveal on scroll ----------
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('in');
+      });
+    }, {threshold:0.12});
+
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // ---------- Replace placeholder images easily ----------
+    // If you drop images into /images and name them according to data-img attributes,
+    // uncomment and adapt below code to auto-insert.
+    (function replacePlaceholders(){
+      const placeholders = document.querySelectorAll('.img-placeholder');
+      placeholders.forEach(ph=>{
+        const wanted = ph.getAttribute('data-img');
+        if(!wanted) return;
+        // expected file path: /images/<wanted>.jpg or png
+        const urls = [
+          '/images/'+wanted+'.jpg',
+          '/images/'+wanted+'.png',
+          '/images/'+wanted+'-1.jpg'
+        ];
+        // try to load first available (no server check here) - we set background image and hide text so manual replacement works too
+        ph.style.backgroundImage = 'linear-gradient(135deg, rgba(217,154,43,0.12), rgba(155,27,27,0.06))';
+        ph.style.backgroundSize = 'cover';
+      });
+    })();
+
+    // ---------- Basic keyboard accessibility for menu (small) ----------
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ window.scrollTo({top:0,behavior:'smooth'}) }
+    });
+
+    // ---------- Simple drag-scroll for carousel ----------
+    (function enableDragScroll(){
+      const car = document.getElementById('newsCarousel');
+      if(!car) return;
+      let down=false,startX,scrollLeft;
+      car.addEventListener('mousedown', (e)=>{ down=true; car.classList.add('dragging'); startX=e.pageX - car.offsetLeft; scrollLeft = car.scrollLeft; });
+      window.addEventListener('mouseup', ()=>{ down=false; car.classList.remove('dragging'); });
+      car.addEventListener('mousemove',(e)=>{ if(!down) return; e.preventDefault(); const x=e.pageX - car.offsetLeft; const walk=(x-startX)*1.5; car.scrollLeft = scrollLeft - walk; });
+    })();
+  </script>
+</body>
+</html>
